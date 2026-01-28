@@ -1,0 +1,25 @@
+generator client {
+    provider     = "prisma-client"
+    output       = "../src/generated/prisma"
+    moduleFormat = "cjs"
+}
+
+datasource db {
+    provider = "mysql"
+}
+
+model lab_test {
+    id Int @id @default(autoincrement())
+
+    name String
+
+    dateA DateTime? @default(now()) @db.Timestamp(0)
+    dateB DateTime? @db.Date
+
+    created_at DateTime  @default(now())
+    updated_at DateTime  @updatedAt
+    deleted_at DateTime?
+
+    @@index([id])
+    @@index([deleted_at])
+}
